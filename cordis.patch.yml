@@ -1,0 +1,12 @@
+# Applied when this package appears in a profile's dsh.profile.bundles list.
+- insert:
+    - id: new-stream
+      name: dsh-new-stream
+      config:
+        mode: typewriter
+        preset: balanced
+        revealCharsPerSec: 80
+        scrollSpeedPxPerSec: 48
+        maxScrollSpeedPxPerSec: 1000
+        # DSH 0.2.x: leave bottom-follow to the kernel by default; set true to restore the engine.
+        controlScroll: false
