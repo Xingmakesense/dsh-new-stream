@@ -1,6 +1,6 @@
 {
   "name": "dsh-new-stream",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DSH Web plugin: typewriter streaming, only the newest reasoning stays expanded, and collapsing a thinking block instantly aligns the reply bottom to the composer.",
   "license": "MIT",
   "type": "module",
