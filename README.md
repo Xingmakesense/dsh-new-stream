@@ -36,9 +36,10 @@ dsh plugin --profile web add <本目录绝对路径>
 
 ## 兼容性
 
-- Node.js `^22.19.0` 或 `>=24`（构建需要）。
-- DSH 客户端 `0.2.2-rc.5` 起的 `0.2.x`（见 `peerDependencies`；0.1.x 内核不再支持）。
-- 对应框架版本：cordis `4.1.x`、schemastery `3.19.x`。
+- 插件版本：`0.2.2`。
+- Node.js `^24.22.3` 或 `>=26.13.1`（构建需要，对应 DSH 0.3 的要求）。
+- DSH 客户端：已在 `0.3.0-rc.2` 验证。按维护要求，发布清单暂时不声明 DSH 版本门禁；DSH 可能允许其他版本安装或加载，但这不代表其他版本已获支持。
+- 对应框架版本：cordis `4.2.x`、schemastery `3.20.x`；浏览器端 React / ReactDOM `19.3.x`。
 - 仅 Web profile。
 
 ## 开发

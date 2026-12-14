@@ -12,7 +12,6 @@ import type {} from '@deepseek-ai/dsh-client-locale/client'
 // the connection Context merge, the Chat node renderer contract, and the
 // plugin manager's `plugins.bundle.config` SlotMap entry.
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings-plugins/client'
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
 import type {

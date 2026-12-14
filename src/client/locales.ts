@@ -340,7 +340,7 @@ export const zh: Record<NewStreamLocaleKey, string> = {
   saveFailed: '本部署没有接受这些值，已保留供你修改。',
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'settings.newStream': NewStreamLocaleKey
     'newStream.chat': NewStreamChatKey

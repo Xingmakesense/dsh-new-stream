@@ -1,12 +1,24 @@
 import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { basename, dirname, resolve as resolvePath } from 'node:path'
+import { basename, dirname, relative, resolve as resolvePath } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type UserConfig } from 'tsdown'
 import { transform } from 'lightningcss'
 
 const PACKAGE_ID = 'dsh-new-stream'
+const PACKAGE_ROOT = dirname(fileURLToPath(import.meta.url))
 const CSS_VIRTUAL_PREFIX = '\0dsh-css:'
 const CSS_VIRTUAL_SUFFIX = '.mjs'
+
+function cssVirtualId(file: string): string {
+  const portable = relative(PACKAGE_ROOT, file).replaceAll('\\', '/')
+  if (portable === '' || portable === '..' || portable.startsWith('../')) {
+    throw new Error(`dsh-css-modules-inline: stylesheet is outside the package (${portable})`)
+  }
+  // Relative, portable id: it also becomes the sourcemap source name, which
+  // must not expose the machine-specific checkout path in published bundles.
+  return CSS_VIRTUAL_PREFIX + portable + CSS_VIRTUAL_SUFFIX
+}
 
 /**
  * Specifiers resolved from the Web shell module table. Everything else is
@@ -18,11 +30,11 @@ const CLIENT_EXTERNALS: readonly string[] = [
   'react-dom',
   'react-dom/client',
   '@deepseek-ai/cordis',
-  '@deepseek-ai/dsh-client-ui-slots',
-  '@deepseek-ai/dsh-client-ui-primitives',
-  '@deepseek-ai/dsh-client-ui-attachment',
-  // Probed at runtime by src/client/clientStore.ts; the 0.2.x kernel seeds the
-  // bare store package into the module table.
+  '@deepseek-ai/dsh-client-ui-slots/client',
+  '@deepseek-ai/dsh-client-ui-primitives/client',
+  '@deepseek-ai/dsh-client-ui-attachment/client',
+  // Probed at runtime by src/client/clientStore.ts; DSH's browser module
+  // table provides the official store engine in 0.3.
   '@deepseek-ai/dsh-client-store',
 ]
 
@@ -80,12 +92,16 @@ const clientBundle: UserConfig = {
     name: 'dsh-css-modules-inline',
     resolveId(source: string, importer: string | undefined) {
       if (!source.endsWith('.module.css')) return null
-      const abs = importer !== undefined ? sourceAssetPath(source, importer) : source
-      return CSS_VIRTUAL_PREFIX + abs + CSS_VIRTUAL_SUFFIX
+      const abs = importer !== undefined ? sourceAssetPath(source, importer) : resolvePath(PACKAGE_ROOT, source)
+      return cssVirtualId(abs)
     },
     async load(virtualId: string) {
       if (!virtualId.startsWith(CSS_VIRTUAL_PREFIX)) return null
-      const fileId = virtualId.slice(CSS_VIRTUAL_PREFIX.length, -CSS_VIRTUAL_SUFFIX.length)
+      const fileId = resolvePath(PACKAGE_ROOT, virtualId.slice(CSS_VIRTUAL_PREFIX.length, -CSS_VIRTUAL_SUFFIX.length))
+      const relativeFile = relative(PACKAGE_ROOT, fileId).replaceAll('\\', '/')
+      if (relativeFile === '' || relativeFile === '..' || relativeFile.startsWith('../')) {
+        throw new Error(`dsh-css-modules-inline: virtual stylesheet outside the package (${relativeFile})`)
+      }
       this.addWatchFile(fileId)
       const source = await readFile(fileId)
       const { code, exports: cssExports } = transform({

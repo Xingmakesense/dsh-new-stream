@@ -15,8 +15,7 @@
  */
 
 import { useState } from 'react'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
-import type {} from '@deepseek-ai/dsh-client-ui-settings-plugins/client'
+import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { IconChevronDown, IconRefresh } from './harnessIcons.ts'
 import type { NewStreamLocaleKey } from './locales.ts'
 import type { NewStreamCardFace } from './new-stream-card-controller.ts'

@@ -206,6 +206,11 @@ export default defineConfig({
       'react/jsx-dev-runtime': resolve(root, 'node_modules/react/jsx-dev-runtime.js'),
       'react-dom': resolve(root, 'node_modules/react-dom'),
       'react-dom/client': resolve(root, 'node_modules/react-dom/client.js'),
+      // DSH 0.3 client packages ship module-loader CJS wrappers. Resolve the real
+      // primitives source in tests, as DSH's own source-checkout tsconfig does.
+      '@deepseek-ai/dsh-client-ui-primitives/client': resolve(root, 'node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/index.ts'),
+      '@deepseek-ai/dsh-client-ui-primitives': resolve(root, 'node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/index.ts'),
+      // Internal store import inside the DSH source modules used by these tests.
       '@deepseek-ai/dsh-client-store': resolve(root, 'tests/doubles/client-runtime.ts'),
       '@deepseek-ai/dsh-client-locale/client': resolve(root, 'tests/doubles/locale.ts'),
       'katex/dist/katex.min.css': resolve(root, 'tests/doubles/katex-stub.css'),

@@ -15,7 +15,7 @@ import {
   useState,
   type FunctionComponent,
 } from 'react'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { TypewriterAssistantNodeView } from '../src/client/TypewriterAssistantNodeView.tsx'
 
 /** Fold answers used by the renderer specs: streaming open, then folded at rest. */

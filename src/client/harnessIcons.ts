@@ -1,5 +1,5 @@
 import { createElement, type ComponentType } from 'react'
-import * as primitives from '@deepseek-ai/dsh-client-ui-primitives'
+import * as primitives from '@deepseek-ai/dsh-client-ui-primitives/client'
 
 type IconProps = {
   className?: string | undefined

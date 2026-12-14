@@ -17,9 +17,9 @@
  */
 
 import type { ComponentType } from 'react'
-import * as primitivesModule from '@deepseek-ai/dsh-client-ui-primitives'
+import * as primitivesModule from '@deepseek-ai/dsh-client-ui-primitives/client'
 
-type Primitives = typeof import('@deepseek-ai/dsh-client-ui-primitives')
+type Primitives = typeof import('@deepseek-ai/dsh-client-ui-primitives/client')
 
 /** Runtime view over one client module table entry. */
 type ModuleTable = Record<string, unknown>

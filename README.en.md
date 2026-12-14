@@ -36,9 +36,10 @@ Manual choices win: a block you open is never auto-collapsed, and a block you cl
 
 ## Compatibility
 
-- Node.js `^22.19.0` or `>=24` (for building).
-- DSH client `0.2.2-rc.5` and later within `0.2.x` (see `peerDependencies`; 0.1.x kernels are no longer supported).
-- Matching framework versions: cordis `4.1.x`, schemastery `3.19.x`.
+- Plugin version: `0.2.2`.
+- Node.js `^24.22.3` or `>=26.13.1` (for building, matching the DSH 0.3 requirement).
+- DSH client: verified on `0.3.0-rc.2`. As a maintenance choice, the published manifest currently declares no DSH version gate; DSH may allow other versions to install or load, but that does not mean they are supported.
+- Matching framework versions: cordis `4.2.x`, schemastery `3.20.x`; browser React / ReactDOM `19.3.x`.
 - Web profile only.
 
 ## Development
